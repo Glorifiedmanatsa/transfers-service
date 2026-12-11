@@ -1,4 +1,4 @@
-# Transfers Service
+﻿# Transfers Service
 
 [![CI](https://github.com/Glorifiedmanatsa/transfers-service/actions/workflows/ci.yml/badge.svg)](https://github.com/Glorifiedmanatsa/transfers-service/actions/workflows/ci.yml)
 
@@ -35,7 +35,7 @@ docker compose up --build
 
 On Windows PowerShell use `Copy-Item .env.example .env` instead of `cp`.
 
-The API runs at http://localhost:8000, with interactive docs at http://localhost:8000/docs. The database image loads `schema.sql` and `seed.sql` on first start. To reset the data, run `docker compose down -v`.
+Once it is running, the API is on port 8000 of your own machine and its interactive docs page is at `http://localhost:8000/docs` (these addresses only work on the machine running the service). The database image loads `schema.sql` and `seed.sql` on first start. To reset the data, run `docker compose down -v`.
 
 ### Without Docker
 
@@ -117,6 +117,10 @@ docker compose exec -T db psql -U transfers -d transfers < queries.sql
 On PowerShell: `Get-Content queries.sql | docker compose exec -T db psql -U transfers -d transfers`
 
 ## API
+
+The service serves an interactive docs page at `/docs` that lists every endpoint:
+
+![API docs](docs/api-docs.png)
 
 | Endpoint | Behaviour |
 |---|---|
@@ -206,3 +210,4 @@ docker-compose.yml
 .env.example
 .github/workflows/ci.yml
 ```
+
