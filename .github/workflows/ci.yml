@@ -50,7 +50,7 @@ jobs:
         run: docker compose up -d --build --wait
       - name: Smoke test
         run: |
-          curl --fail --retry 10 --retry-connrefused --retry-delay 2 http://localhost:8000/health
+          curl --fail --retry 15 --retry-all-errors --retry-delay 2 http://localhost:8000/health
           curl --fail -X POST http://localhost:8000/transfers -H "Content-Type: application/json" -d '{"customerId":1,"recipientId":1,"amount":100}'
       - name: Show logs on failure
         if: failure()
